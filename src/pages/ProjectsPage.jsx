@@ -18,11 +18,12 @@ const ProjectsPage = () => {
     const fetchProjects = async () => {
       try {
         const res = await api.get('/api/projects/');
-        setProjects(res.data);
+        const data = Array.isArray(res.data) ? res.data : [];
+        setProjects(data);
         
         // Extract unique technologies for filters
         const techSet = new Set(['ALL']);
-        res.data.forEach(p => {
+        data.forEach(p => {
           if (p.technologies) {
             p.technologies.split(',').forEach(t => {
               const cleaned = t.trim().toUpperCase();

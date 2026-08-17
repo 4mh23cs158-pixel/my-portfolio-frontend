@@ -14,7 +14,7 @@ const CertificationsPage = () => {
     const fetchCerts = async () => {
       try {
         const res = await api.get('/api/certifications/');
-        setCertifications(res.data);
+        setCertifications(Array.isArray(res.data) ? res.data : []);
       } catch (err) {
         console.error(err);
         setError(true);
